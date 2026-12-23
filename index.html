@@ -31,35 +31,133 @@
 
     .app {
       width: 100%;
-      max-width: 390px; /* ទំហំស្តង់ដារ Phone ស្អាតដូច Tool */
+      max-width: 390px;
       background: var(--card);
       border-radius: 18px;
       overflow: hidden;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       border: 1px solid rgba(0, 0, 0, 0.04);
+      position: relative;
     }
 
     .header {
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: #fff;
-      padding: 14px 16px;
+      padding: 12px 14px;
+      position: relative;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-spacer {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .header-title {
       text-align: center;
+      flex: 1;
+      min-width: 0;
     }
 
     .header h1 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header p {
-      margin: 3px 0 0;
-      font-size: 0.78rem;
+      margin: 2px 0 0;
+      font-size: 0.74rem;
       opacity: 0.9;
     }
 
+    .menu-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .menu-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Dropdown Menu */
+    .menu-dropdown {
+      display: none;
+      position: absolute;
+      top: 52px;
+      right: 12px;
+      width: 210px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+      z-index: 30;
+      overflow: hidden;
+    }
+
+    .menu-dropdown.show {
+      display: block;
+    }
+
+    .menu-item {
+      width: 100%;
+      border: none;
+      background: #fff;
+      color: var(--text);
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-item:hover {
+      background: #f8fafc;
+      color: var(--primary);
+    }
+
+    /* Banner */
+    .banner-wrap {
+      padding: 10px 12px 0;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
     .body {
-      padding: 12px;
+      padding: 10px 12px 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -122,7 +220,7 @@
 
     textarea {
       width: 100%;
-      min-height: 90px;
+      min-height: 86px;
       border: none;
       outline: none;
       resize: vertical;
@@ -130,23 +228,28 @@
       line-height: 1.5;
       color: var(--text);
       background: transparent;
-      padding-right: 26px;
+      padding-right: 34px;
     }
 
     .clear-btn {
       position: absolute;
       top: 8px;
       right: 8px;
-      border: none;
-      background: #e2e8f0;
-      color: #475569;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #dc2626;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       cursor: pointer;
-      font-size: 0.72rem;
+      font-size: 0.85rem;
       display: grid;
       place-items: center;
+      padding: 0;
+    }
+
+    .clear-btn:hover {
+      background: #fee2e2;
     }
 
     .translate-btn {
@@ -175,7 +278,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
-      min-height: 90px;
+      min-height: 86px;
     }
 
     .result-top {
@@ -220,13 +323,100 @@
       background: #f8fafc;
       line-height: 1.45;
     }
+
+    /* Modal Dialog */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 340px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .close-modal {
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .modal-body {
+      font-size: 0.86rem;
+      line-height: 1.6;
+      color: #334155;
+    }
+
+    .modal-link {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="header">
-      <h1>AnaJak KHMER STT</h1>
-      <p>Universal Translator Mini App</p>
+      <div class="header-top">
+        <div class="header-spacer"></div>
+        <div class="header-title">
+          <h1>AnaJak KHMER STT</h1>
+          <p>Universal Translator Mini App</p>
+        </div>
+        <button class="menu-btn" id="menuBtn" title="ម៉ឺនុយ" aria-label="ម៉ឺនុយ">☰</button>
+      </div>
+    </div>
+
+    <div class="menu-dropdown" id="menuDropdown">
+      <button class="menu-item" id="contactBtn">📩 ទាក់ទងអ្នកបង្កើត</button>
+      <button class="menu-item" id="coffeeBtn">☕ ប៉ាវកាហ្វេអេតមីន</button>
+    </div>
+
+    <div class="banner-wrap">
+      <img
+        src="https://sanimgcdn.com/u/3c6b4a39ed6dc96a3c52fd165368467e.png"
+        alt="AnaJak KHMER STT Banner"
+        class="banner-img"
+      />
     </div>
 
     <div class="body">
@@ -238,7 +428,7 @@
 
       <div class="box">
         <textarea id="inputText" placeholder="វាយ ឬបិទភ្ជាប់អត្ថបទនៅទីនេះ..."></textarea>
-        <button class="clear-btn" id="clearBtn" title="លុប">✕</button>
+        <button class="clear-btn" id="clearBtn" title="លុបអត្ថបទ" aria-label="លុបអត្ថបទ">🗑️</button>
       </div>
 
       <button class="translate-btn" id="translateBtn">បកប្រែឥឡូវនេះ</button>
@@ -257,6 +447,17 @@
       @ Credit LYY SEAVLONG KH STT CAMBODIA<br />
       2026-2030
     </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">ព័ត៌មាន</h2>
+        <button class="close-modal" id="closeModal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
   </div>
 
   <script>
@@ -280,6 +481,12 @@
     const resultLabel = document.getElementById("resultLabel");
     const metaInfo = document.getElementById("metaInfo");
     const translateBtn = document.getElementById("translateBtn");
+
+    const menuBtn = document.getElementById("menuBtn");
+    const menuDropdown = document.getElementById("menuDropdown");
+    const infoModal = document.getElementById("infoModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
 
     function initLanguages() {
       const autoOpt = document.createElement("option");
@@ -405,6 +612,54 @@
       const btn = document.getElementById("copyBtn");
       btn.textContent = "Copied!";
       setTimeout(() => (btn.textContent = "Copy"), 1500);
+    });
+
+    // Menu & Modal logic
+    menuBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      menuDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", () => {
+      menuDropdown.classList.remove("show");
+    });
+
+    function openModal(title, htmlContent) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = htmlContent;
+      infoModal.classList.add("show");
+      menuDropdown.classList.remove("show");
+    }
+
+    document.getElementById("contactBtn").addEventListener("click", () => {
+      openModal(
+        "ទាក់ទងអ្នកបង្កើត",
+        `
+          <div>អ្នកអភិវឌ្ឍ៖ <strong>LYY SEAVLONG KH STT CAMBODIA</strong></div>
+          <div>សម្រាប់មតិកែលម្អ ឬសាកសួរព័ត៌មានបន្ថែម៖</div>
+          <a class="modal-link" href="YOUR_CONTACT_LINK" target="_blank" rel="noopener">ទាក់ទងតាម Telegram / Link</a>
+        `
+      );
+    });
+
+    document.getElementById("coffeeBtn").addEventListener("click", () => {
+      openModal(
+        "ប៉ាវកាហ្វេអេតមីន ☕",
+        `
+          <div>អរគុណសម្រាប់ការគាំទ្រ <strong>AnaJak KHMER STT</strong>!</div>
+          <div style="margin-top:6px;">បញ្ចូលព័ត៌មានប៉ាវកាហ្វេរបស់អ្នក (YOUR_COFFEE_INFO) នៅទីនេះ។</div>
+        `
+      );
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      infoModal.classList.remove("show");
+    });
+
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) {
+        infoModal.classList.remove("show");
+      }
     });
 
     initLanguages();
