@@ -99,47 +99,116 @@
       background: rgba(255, 255, 255, 0.25);
     }
 
-    /* Dropdown Menu */
-    .menu-dropdown {
+    /* Slide-out Drawer Menu (ដូចក្នុងវីដេអូ) */
+    .drawer-backdrop {
       display: none;
       position: absolute;
-      top: 52px;
-      right: 12px;
-      width: 210px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
-      z-index: 30;
-      overflow: hidden;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 40;
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
 
-    .menu-dropdown.show {
+    .drawer-backdrop.show {
       display: block;
+      opacity: 1;
     }
 
-    .menu-item {
-      width: 100%;
-      border: none;
+    .drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 78%;
+      max-width: 280px;
+      height: 100%;
+      background: #ffffff;
+      z-index: 45;
+      box-shadow: -8px 0 24px rgba(15, 23, 42, 0.18);
+      transform: translateX(100%);
+      transition: transform 0.24s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .drawer-brand {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+
+    .drawer-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      padding: 11px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-list {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 8px 2px;
+    }
+
+    .drawer-item {
+      width: 100%;
+      border: 1px solid transparent;
+      background: #f8fafc;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 11px;
       text-align: left;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 500;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid #f1f5f9;
+      gap: 10px;
     }
 
-    .menu-item:last-child {
-      border-bottom: none;
-    }
-
-    .menu-item:hover {
-      background: #f8fafc;
+    .drawer-item:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
       color: var(--primary);
+    }
+
+    .drawer-footer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.4;
+      background: #f8fafc;
     }
 
     /* Banner */
@@ -330,7 +399,7 @@
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.45);
-      z-index: 50;
+      z-index: 60;
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -406,10 +475,23 @@
       </div>
     </div>
 
-    <div class="menu-dropdown" id="menuDropdown">
-      <button class="menu-item" id="contactBtn">📩 ទាក់ទងអ្នកបង្កើត</button>
-      <button class="menu-item" id="coffeeBtn">☕ ប៉ាវកាហ្វេអេតមីន</button>
-    </div>
+    <!-- Slide Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="sideDrawer" aria-label="Menu Drawer">
+      <div class="drawer-header">
+        <span class="drawer-brand">AnaJak KHMER STT</span>
+        <button class="drawer-close" id="drawerClose" title="បិទ">✕</button>
+      </div>
+      <div class="drawer-list">
+        <div class="drawer-section-label">ម៉ឺនុយសំខាន់</div>
+        <button class="drawer-item" id="contactBtn">📩 ទាក់ទងអ្នកបង្កើត</button>
+        <button class="drawer-item" id="coffeeBtn">☕ ប៉ាវកាហ្វេអេតមីន</button>
+      </div>
+      <div class="drawer-footer">
+        LYY SEAVLONG KH STT CAMBODIA<br />
+        2026-2030
+      </div>
+    </aside>
 
     <div class="banner-wrap">
       <img
@@ -483,7 +565,10 @@
     const translateBtn = document.getElementById("translateBtn");
 
     const menuBtn = document.getElementById("menuBtn");
-    const menuDropdown = document.getElementById("menuDropdown");
+    const sideDrawer = document.getElementById("sideDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerClose = document.getElementById("drawerClose");
+
     const infoModal = document.getElementById("infoModal");
     const modalTitle = document.getElementById("modalTitle");
     const modalBody = document.getElementById("modalBody");
@@ -614,21 +699,26 @@
       setTimeout(() => (btn.textContent = "Copy"), 1500);
     });
 
-    // Menu & Modal logic
-    menuBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      menuDropdown.classList.toggle("show");
-    });
+    // Drawer open/close
+    function openDrawer() {
+      sideDrawer.classList.add("open");
+      drawerBackdrop.classList.add("show");
+    }
 
-    document.addEventListener("click", () => {
-      menuDropdown.classList.remove("show");
-    });
+    function closeDrawer() {
+      sideDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("show");
+    }
+
+    menuBtn.addEventListener("click", openDrawer);
+    drawerClose.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
 
     function openModal(title, htmlContent) {
+      closeDrawer();
       modalTitle.textContent = title;
       modalBody.innerHTML = htmlContent;
       infoModal.classList.add("show");
-      menuDropdown.classList.remove("show");
     }
 
     document.getElementById("contactBtn").addEventListener("click", () => {
