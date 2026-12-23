@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khmer Translate Mini App</title>
+    <!-- ប្រើប្រាស់ពុម្ពអក្សរខ្មែរ Kantumruy Pro -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kantumruy Pro', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .app-container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .app-header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .app-header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .app-body {
+            padding: 20px;
+        }
+
+        /* Language Selector Buttons */
+        .lang-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            background: #f8fafc;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            border-color: var(--primary);
+            background: #eff6ff;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Input Area */
+        .input-group {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 110px;
+            padding: 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            font-size: 15px;
+            resize: none;
+            outline: none;
+            color: var(--text-main);
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .clear-btn {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            background: #e2e8f0;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 12px;
+            cursor: pointer;
+            color: #475569;
+            display: none;
+        }
+
+        /* Translate Action Button */
+        .translate-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 18px;
+        }
+
+        .translate-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .translate-btn:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* Output Area */
+        .result-box {
+            background-color: #f8fafc;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px;
+            min-height: 100px;
+            position: relative;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .result-lang {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .copy-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            background-color: white;
+        }
+
+        .copy-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        #outputText {
+            font-size: 15px;
+            color: var(--text-main);
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .placeholder-text {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <div class="app-header">
+            <h1>បកប្រែភាសាខ្មែរ</h1>
+            <p>Khmer Translator Mini App</p>
+        </div>
+
+        <!-- Body -->
+        <div class="app-body">
+            <!-- Language Selection -->
+            <span class="lang-label">ជ្រើសរើសភាសាត្រូវបកប្រែទៅ៖</span>
+            <div class="lang-grid">
+                <button class="lang-btn active" data-lang="en" data-name="English">
+                    <span>🇺🇸</span> English
+                </button>
+                <button class="lang-btn" data-lang="zh-CN" data-name="China">
+                    <span>🇨🇳</span> China
+                </button>
+                <button class="lang-btn" data-lang="vi" data-name="Vietnam">
+                    <span>🇻🇳</span> Vietnam
+                </button>
+                <button class="lang-btn" data-lang="ja" data-name="Japan">
+                    <span>🇯🇵</span> Japan
+                </button>
+            </div>
+
+            <!-- Input Textarea -->
+            <div class="input-group">
+                <textarea id="inputText" placeholder="វាយអត្ថបទភាសាខ្មែរនៅទីនេះ..."></textarea>
+                <button class="clear-btn" id="clearBtn" title="លុបអត្ថបទ">✕</button>
+            </div>
+
+            <!-- Translate Button -->
+            <button class="translate-btn" id="translateBtn">បកប្រែឥឡូវនេះ</button>
+
+            <!-- Output Box -->
+            <div class="result-box">
+                <div class="result-header">
+                    <span class="result-lang" id="targetLangLabel">English</span>
+                    <button class="copy-btn" id="copyBtn">Copy</button>
+                </div>
+                <div id="outputText" class="placeholder-text">លទ្ធផលបកប្រែនឹងបង្ហាញនៅទីនេះ...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const inputText = document.getElementById('inputText');
+        const outputText = document.getElementById('outputText');
+        const translateBtn = document.getElementById('translateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const targetLangLabel = document.getElementById('targetLangLabel');
+
+        let selectedLang = 'en';
+
+        // ជ្រើសរើសភាសា
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                langButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedLang = btn.getAttribute('data-lang');
+                targetLangLabel.textContent = btn.getAttribute('data-name');
+            });
+        });
+
+        // បង្ហាញ ឬលាក់ប៊ូតុងលុប (Clear)
+        inputText.addEventListener('input', () => {
+            clearBtn.style.display = inputText.value.length > 0 ? 'block' : 'none';
+        });
+
+        clearBtn.addEventListener('click', () => {
+            inputText.value = '';
+            clearBtn.style.display = 'none';
+            outputText.textContent = 'លទ្ធផលបកប្រែនឹងបង្ហាញនៅទីនេះ...';
+            outputText.classList.add('placeholder-text');
+        });
+
+        // មុខងារបកប្រែ (ប្រើប្រាស់ MyMemory Free API)
+        translateBtn.addEventListener('click', async () => {
+            const text = inputText.value.trim();
+            if (!text) return;
+
+            translateBtn.disabled = true;
+            translateBtn.textContent = 'កំពុងបកប្រែ...';
+            outputText.classList.remove('placeholder-text');
+            outputText.textContent = 'សូមរង់ចាំបន្តិច...';
+
+            try {
+                const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=km|${selectedLang}`;
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.responseData && data.responseData.translatedText) {
+                    outputText.textContent = data.responseData.translatedText;
+                } else {
+                    outputText.textContent = 'មិនអាចបកប្រែបានទេ សូមសាកល្បងម្ដងទៀត។';
+                }
+            } catch (error) {
+                outputText.textContent = 'មានបញ្ហាក្នុងការភ្ជាប់អ៊ីនធឺណិត ឬ API។';
+            } finally {
+                translateBtn.disabled = false;
+                translateBtn.textContent = 'បកប្រែឥឡូវនេះ';
+            }
+        });
+
+        // មុខងារ Copy អត្ថបទ
+        copyBtn.addEventListener('click', () => {
+            if (outputText.classList.contains('placeholder-text')) return;
+            navigator.clipboard.writeText(outputText.textContent).then(() => {
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() => copyBtn.textContent = 'Copy', 1500);
+            });
+        });
+    </script>
+
+</body>
+</html>
