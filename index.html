@@ -2,20 +2,23 @@
 <html lang="km">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Universal Translator Mini App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AnaJak KHMER STT</title>
   <style>
     :root {
       --primary: #1d63ed;
       --primary-dark: #1549b3;
-      --bg: #f4f7fb;
+      --bg: #eef2f6;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
       --border: #dbe2ea;
     }
 
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Noto Sans Khmer", sans-serif; }
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Noto Sans Khmer", sans-serif;
+    }
 
     body {
       margin: 0;
@@ -23,120 +26,164 @@
       color: var(--text);
       display: flex;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
     }
 
     .app {
       width: 100%;
-      max-width: 480px;
+      max-width: 390px; /* ទំហំស្តង់ដារ Phone ស្អាតដូច Tool */
       background: var(--card);
-      border-radius: 20px;
+      border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(0, 0, 0, 0.04);
     }
 
     .header {
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: #fff;
-      padding: 20px;
+      padding: 14px 16px;
       text-align: center;
     }
 
-    .header h1 { margin: 0; font-size: 1.35rem; }
-    .header p { margin: 6px 0 0; font-size: 0.85rem; opacity: 0.9; }
+    .header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: 0.3px;
+    }
 
-    .body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .header p {
+      margin: 3px 0 0;
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
     .lang-bar {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 8px;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 6px;
       align-items: center;
+      width: 100%;
     }
 
-    select, .swap-btn {
-      height: 44px;
-      border-radius: 12px;
+    select {
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      font-size: 0.92rem;
-      padding: 0 10px;
+      font-size: 0.85rem;
+      padding: 0 8px;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--primary);
     }
 
     .swap-btn {
-      width: 44px;
-      padding: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
       cursor: pointer;
-      font-size: 1.1rem;
+      font-size: 1rem;
       display: grid;
       place-items: center;
+      padding: 0;
+      flex-shrink: 0;
     }
 
-    .swap-btn:hover { background: #f1f5f9; }
+    .swap-btn:hover {
+      background: #e2e8f0;
+    }
 
     .box {
       position: relative;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 10px;
       background: #fff;
     }
 
     textarea {
       width: 100%;
-      min-height: 110px;
+      min-height: 90px;
       border: none;
       outline: none;
       resize: vertical;
-      font-size: 1rem;
-      line-height: 1.6;
+      font-size: 0.92rem;
+      line-height: 1.5;
       color: var(--text);
       background: transparent;
+      padding-right: 26px;
     }
 
     .clear-btn {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
       border: none;
       background: #e2e8f0;
-      color: #334155;
-      width: 26px;
-      height: 26px;
+      color: #475569;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       cursor: pointer;
+      font-size: 0.72rem;
+      display: grid;
+      place-items: center;
     }
 
     .translate-btn {
       width: 100%;
-      height: 48px;
+      height: 42px;
       border: none;
-      border-radius: 14px;
+      border-radius: 12px;
       background: var(--primary);
       color: #fff;
-      font-size: 1rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .translate-btn:hover { background: var(--primary-dark); }
-    .translate-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .translate-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .translate-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
 
     .result-box {
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      min-height: 110px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-height: 90px;
     }
 
     .result-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-      font-size: 0.85rem;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
       color: var(--primary);
       font-weight: 600;
     }
@@ -145,30 +192,40 @@
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 0.8rem;
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 0.75rem;
       cursor: pointer;
     }
 
     .output-text {
       white-space: pre-wrap;
-      line-height: 1.65;
-      font-size: 1rem;
+      line-height: 1.55;
+      font-size: 0.92rem;
       color: var(--text);
     }
 
     .meta {
-      margin-top: 8px;
-      font-size: 0.78rem;
+      margin-top: 6px;
+      font-size: 0.74rem;
       color: var(--muted);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 10px 12px 12px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      line-height: 1.45;
     }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="header">
-      <h1>បកប្រែគ្រប់ភាសា</h1>
+      <h1>AnaJak KHMER STT</h1>
       <p>Universal Translator Mini App</p>
     </div>
 
@@ -195,20 +252,25 @@
         <div class="meta" id="metaInfo"></div>
       </div>
     </div>
+
+    <footer class="footer">
+      @ Credit LYY SEAVLONG KH STT CAMBODIA<br />
+      2026-2030
+    </footer>
   </div>
 
   <script>
     const LANGUAGES = [
-      { code: "km", name: "🇰🇭 ខ្មែរ (Khmer)" },
-      { code: "en", name: "🇺🇸 អង់គ្លេស (English)" },
-      { code: "zh-CN", name: "🇨🇳 ចិន (Chinese)" },
-      { code: "vi", name: "🇻🇳 វៀតណាម (Vietnamese)" },
-      { code: "ja", name: "🇯🇵 ជប៉ុន (Japanese)" },
-      { code: "ko", name: "🇰🇷 កូរ៉េ (Korean)" },
-      { code: "th", name: "🇹🇭 ថៃ (Thai)" },
-      { code: "fr", name: "🇫🇷 បារាំង (French)" },
-      { code: "de", name: "🇩🇪 អាល្លឺម៉ង់ (German)" },
-      { code: "es", name: "🇪🇸 អេស្ប៉ាញ (Spanish)" }
+      { code: "km", name: "🇰🇭 ខ្មែរ (KM)" },
+      { code: "en", name: "🇺🇸 English" },
+      { code: "zh-CN", name: "🇨🇳 ចិន (ZH)" },
+      { code: "vi", name: "🇻🇳 វៀតណាម (VI)" },
+      { code: "ja", name: "🇯🇵 ជប៉ុន (JA)" },
+      { code: "ko", name: "🇰🇷 កូរ៉េ (KO)" },
+      { code: "th", name: "🇹🇭 ថៃ (TH)" },
+      { code: "fr", name: "🇫🇷 បារាំង (FR)" },
+      { code: "de", name: "🇩🇪 អាល្លឺម៉ង់ (DE)" },
+      { code: "es", name: "🇪🇸 អេស្ប៉ាញ (ES)" }
     ];
 
     const sourceSelect = document.getElementById("sourceLang");
@@ -222,18 +284,16 @@
     function initLanguages() {
       const autoOpt = document.createElement("option");
       autoOpt.value = "auto";
-      autoOpt.textContent = "🌐 រកភាសាស្វ័យប្រវត្តិ (Detect)";
+      autoOpt.textContent = "🌐 Auto Detect";
       sourceSelect.appendChild(autoOpt);
 
       LANGUAGES.forEach((lang) => {
-        const opt1 = new Option(lang.name, lang.code);
-        const opt2 = new Option(lang.name, lang.code);
-        sourceSelect.appendChild(opt1);
-        targetSelect.appendChild(opt2);
+        sourceSelect.appendChild(new Option(lang.name, lang.code));
+        targetSelect.appendChild(new Option(lang.name, lang.code));
       });
 
       sourceSelect.value = "auto";
-      targetSelect.value = "en";
+      targetSelect.value = "km";
       updateTargetLabel();
     }
 
@@ -242,7 +302,6 @@
       resultLabel.textContent = selected ? selected.name : "Translation";
     }
 
-    // សម្អាតអត្ថបទដើម្បីរក្សាអត្ថន័យ និងបន្ទាត់ឲ្យស្អាត
     function normalizeInput(text) {
       return text
         .replace(/\r\n/g, "\n")
@@ -251,17 +310,14 @@
         .trim();
     }
 
-    // រៀបចំអត្ថបទលទ្ធផលឲ្យសមរម្យតាមភាសា
     function formatOutput(text, targetLang) {
       let cleaned = text.trim();
       if (targetLang === "km") {
-        // លុបដកឃ្លាលើសមុនសញ្ញាវណ្ណយុត្តខ្មែរ
         cleaned = cleaned.replace(/\s+([។៕៖၊?!])/g, "$1");
       }
       return cleaned;
     }
 
-    // ភ្ជាប់ API បកប្រែ (ឧទាហរណ៍ MyMemory free endpoint សម្រាប់សាកល្បង)
     async function translateText(text, source, target) {
       const pairSource = source === "auto" ? "autodetect" : source;
       const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pairSource)}|${encodeURIComponent(target)}`;
@@ -293,7 +349,6 @@
       metaInfo.textContent = "";
 
       try {
-        // បកប្រែតាមកថាខណ្ឌ ដើម្បីរក្សារចនាសម្ព័ន្ធអត្ថបទ
         const paragraphs = raw.split("\n");
         const translatedParagraphs = [];
         let detectedLang = sourceSelect.value;
@@ -326,7 +381,7 @@
     document.getElementById("swapBtn").addEventListener("click", () => {
       if (sourceSelect.value === "auto") {
         sourceSelect.value = targetSelect.value;
-        targetSelect.value = "km";
+        targetSelect.value = "en";
       } else {
         const temp = sourceSelect.value;
         sourceSelect.value = targetSelect.value;
